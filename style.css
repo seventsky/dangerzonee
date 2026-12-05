@@ -118,7 +118,7 @@ p:last-child{margin-bottom:0}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:0 18px;
-  font:500 .8rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  font:500 .9rem/1 var(--mono);text-decoration:none;
   border:2px solid var(--linha);box-shadow:4px 4px 0 var(--linha);
   cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s;
 }
@@ -133,7 +133,7 @@ p:last-child{margin-bottom:0}
 .botoes{display:flex;flex-wrap:wrap;gap:12px 14px}
 
 /* link de texto com seta (↗ / →) */
-.link-seta{font:500 .8rem var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+.link-seta{font:500 .9rem var(--mono);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
 .link-seta:hover{color:var(--red)}
 
 /* etiqueta gritada, tipo "OH WOW" das colagens */
@@ -166,13 +166,12 @@ p:last-child{margin-bottom:0}
 /* cabeçalho de seção: [01] TÍTULO .......... ver tudo → */
 .secao{padding-top:112px;position:relative}
 .secao-cab{
-  display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px 18px;
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 18px;
   padding-bottom:18px;margin-bottom:36px;border-bottom:3px solid var(--red);
 }
-.secao-num{align-self:start;margin-top:6px;font:500 .8rem/1 var(--mono);background:var(--red);color:#fff;padding:6px 8px;border:2px solid var(--linha)}
 .secao-titulo{font:800 clamp(2.2rem,5.5vw,4rem)/.92 var(--display);font-stretch:72%;text-transform:uppercase;letter-spacing:-.005em;color:var(--papel)}
-.secao-desc{grid-column:2;color:var(--cinza);font:400 .9rem/1.5 var(--mono);max-width:56ch}
-.secao-cab .link-seta{grid-column:3;grid-row:1;color:var(--papel);white-space:nowrap}
+.secao-desc{grid-column:1;color:var(--cinza);font:400 .9rem/1.5 var(--mono);max-width:56ch}
+.secao-cab .link-seta{grid-column:2;grid-row:1;color:var(--papel);white-space:nowrap}
 .secao-cab .link-seta:hover{color:var(--hot)}
 
 /* 4. CABEÇALHO, MENU E BUSCA ----------------------------- */
@@ -310,31 +309,19 @@ p:last-child{margin-bottom:0}
 .agora li span{font:500 .7rem var(--mono);color:var(--texto-2);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
 @keyframes pisca{50%{opacity:0}}
 
-/* faixa que corre (marquee). O texto vem duplicado no HTML pra emendar sem buraco. */
-.ticker{
-  overflow:hidden;white-space:nowrap;
-  background:var(--papel);color:var(--texto);
-  border-bottom:3px solid var(--linha);
-  font:500 .85rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
-  padding:14px 0;
-}
-.ticker-in{display:inline-flex;animation:corre 45s linear infinite}
-.ticker-in span{padding-right:22px}
-.ticker-in i{font-style:normal;color:var(--red);padding-right:22px}
-.ticker:hover .ticker-in{animation-play-state:paused}
-@keyframes corre{to{transform:translateX(-50%)}}
-
-/* o que eu faço */
-.frentes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-/* o card não é link, então não reage ao hover */
-.frente{display:flex;flex-direction:column;gap:14px;padding:22px 22px 24px}
-.frente-topo{display:flex;justify-content:space-between;align-items:flex-start}
-.frente-icone{width:48px;height:48px;display:grid;place-items:center;background:var(--tinta);color:var(--hot);border:2px solid var(--linha)}
-.frente-icone svg{width:24px;height:24px}
-.frente-topo .mono{color:var(--texto-2)}
-.frente h3{font:800 1.75rem/1 var(--display);font-stretch:75%;text-transform:uppercase;margin-top:8px}
-.frente p{font-size:.95rem;color:var(--texto-2)}
-.frente .tags{margin-top:auto;padding-top:6px;color:var(--texto)}
+/* o que eu faço: uma linha por área, com links pra onde dá pra ver cada uma */
+.frentes{list-style:none}
+.frente{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,4.8fr) minmax(0,3.8fr);gap:14px 36px;align-items:start;padding:30px 30px 32px}
+.frente + .frente{border-top:3px solid var(--linha)}
+.frente h3{font:800 clamp(1.5rem,2.1vw,1.95rem)/.95 var(--display);font-stretch:70%;text-transform:uppercase}
+.frente p{color:var(--texto-2);max-width:46ch}
+.frente .tags{margin-top:16px}
+.provas{list-style:none}
+.provas li + li{border-top:1.5px dashed var(--papel-2)}
+.papel .provas a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;text-decoration:none;color:var(--texto);font-size:.95rem}
+.provas small{font:500 .78rem var(--mono);color:var(--texto-2);white-space:nowrap}
+.papel .provas a:hover,.papel .provas a:hover small{color:var(--red)}
+.provas li:first-child a{padding-top:0}
 
 /* cartões de projeto */
 .projetos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -343,19 +330,18 @@ p:last-child{margin-bottom:0}
 .destaque .janela-barra{grid-column:1/-1}
 .destaque .thumb{border-bottom:0;border-right:3px solid var(--linha);aspect-ratio:auto;min-height:100%}
 .destaque .projeto-corpo{padding:28px 30px 30px}
-.projeto{display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.projeto:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--linha)}
+.projeto{display:flex;flex-direction:column}
 .thumb{
   display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;
   background:repeating-linear-gradient(45deg,var(--red-escuro) 0 12px,var(--red) 12px 24px);
   border-bottom:3px solid var(--linha);
 }
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .3s}
-.projeto:hover .thumb img{transform:scale(1.03)}
+.thumb:hover img{transform:scale(1.03)}
 .thumb.sem-print img{width:auto;height:72%;object-fit:contain;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5))}
 .projeto-corpo{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1}
 .projeto-kicker{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--texto-2)}
-.selo{font:500 .68rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;background:var(--red);color:#fff;border:2px solid var(--linha);padding:4px 7px;white-space:nowrap}
+.selo{font:500 .78rem/1 var(--mono);text-transform:none;letter-spacing:0;background:var(--red);color:#fff;border:2px solid var(--linha);padding:4px 7px;white-space:nowrap}
 .projeto h3{font:800 2rem/1 var(--display);font-stretch:75%;text-transform:uppercase}
 .destaque h3{font-size:clamp(2.2rem,4vw,3rem)}
 .projeto h3 a{text-decoration:none;color:var(--texto)}
@@ -392,7 +378,7 @@ p:last-child{margin-bottom:0}
 .filtro .mono{color:var(--cinza);margin-right:4px}
 .filtro button{
   min-height:40px;padding:0 14px;cursor:pointer;
-  font:500 .78rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  font:500 .88rem/1 var(--mono);
   background:var(--papel);color:var(--texto);border:2px solid var(--linha);box-shadow:3px 3px 0 var(--linha);
 }
 .filtro button:hover{background:var(--papel-2)}
@@ -516,7 +502,7 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
 .rodape a{text-decoration:none}
 .rodape a:hover{color:var(--hot);text-decoration:underline}
 .rodape-fim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:40px;padding-top:18px;border-top:1.5px solid #2c1a1b}
-.rodape-fim button{background:none;border:1.5px solid var(--cinza);color:var(--cinza);font:500 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;cursor:pointer}
+.rodape-fim button{background:none;border:1.5px solid var(--cinza);color:var(--cinza);font:500 .8rem/1 var(--mono);padding:8px 10px;cursor:pointer}
 .rodape-fim button:hover{border-color:var(--hot);color:var(--hot)}
 
 /* 8. STICKERS -------------------------------------------- */
@@ -537,7 +523,7 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
 @media (max-width:1080px){
   .menu-btn{
     display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;
-    font:500 .8rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    font:500 .9rem/1 var(--mono);
     background:var(--tinta);color:var(--papel);border:2px solid var(--linha);cursor:pointer;
   }
   .menu-btn i{display:grid;gap:4px;width:16px}
@@ -563,8 +549,9 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
   .projetos{grid-template-columns:minmax(0,1fr)}
   .projetos .destaque{display:flex}
   .destaque .thumb{border-right:0;border-bottom:3px solid var(--linha);aspect-ratio:16/9}
+  .name{font-size:12vw}
   .hero-lado{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:28px}
-  .frentes{grid-template-columns:minmax(0,1fr)}
+  .frente{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 22px 26px}
   .ficha{position:static}
   .ficha > .janela{max-width:320px}
   .texto{padding:28px 24px 32px}
@@ -588,7 +575,7 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
   .hero-lado{grid-template-columns:minmax(0,1fr)}
   .avatar-wrap{max-width:300px;margin:14px auto 0;width:calc(100% - 28px)}
   .avatar-wrap .grito{left:-14px}
-  .secao-cab{grid-template-columns:auto 1fr}
+  .secao-cab{grid-template-columns:minmax(0,1fr)}
   .secao-cab .link-seta{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:10px}
   .secao-desc{grid-column:1/-1}
   .notas a{grid-template-columns:minmax(0,1fr) auto;padding:16px}
@@ -613,7 +600,6 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ticker-in{animation:none}
   .tempo li:last-child::before{animation:none}
-  .btn,.projeto,.thumb img,.paginacao a,.marca img{transition:none}
+  .btn,.thumb img,.paginacao a,.marca img{transition:none}
 }

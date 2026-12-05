@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@1&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body data-root="">
 <a class="pular" href="#conteudo">pular pro conteúdo</a>
@@ -49,9 +49,7 @@
   <section class="hero-sec vermelho">
     <div class="wrap">
       <div class="hero-meta mono">
-        <span>portfólio · 2026</span>
         <span>rio de janeiro, br</span>
-        <span>sec / dev / poesia</span>
         <span>N° 777</span>
       </div>
 
@@ -107,44 +105,59 @@
     </div>
   </section>
 
-  <div class="ticker" aria-label="Estudando agora: segurança web, linux, wazuh / SIEM, CTFs, python e flask, redes">
-    <div class="ticker-in" aria-hidden="true"><span>estudando agora</span><i>■</i><span>segurança web</span><i>■</i><span>linux</span><i>■</i><span>wazuh / SIEM</span><i>■</i><span>CTFs no TryHackMe e Hack The Box</span><i>■</i><span>python e flask</span><i>■</i><span>redes</span><i>■</i><span>.777</span><i>■</i><span>estudando agora</span><i>■</i><span>segurança web</span><i>■</i><span>linux</span><i>■</i><span>wazuh / SIEM</span><i>■</i><span>CTFs no TryHackMe e Hack The Box</span><i>■</i><span>python e flask</span><i>■</i><span>redes</span><i>■</i><span>.777</span><i>■</i></div>
-  </div>
 
-  <!-- 01 · O QUE EU FAÇO -->
+  <!-- O QUE EU FAÇO -->
   <section class="secao wrap" aria-labelledby="s-frentes">
     <div class="secao-cab">
-      <span class="secao-num">01</span>
       <h2 class="secao-titulo"><span id="s-frentes">o que eu faço</span></h2>
       <p class="secao-desc">três coisas que eu faço e que nunca ficam no lugar delas. uma invade a outra o tempo todo.</p>
     </div>
-    <div class="frentes">
-      <article class="frente papel">
-        <div class="frente-topo"><span class="frente-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mono">/01</span></div>
+    <ul class="frentes papel">
+      <li class="frente">
         <h3>Segurança</h3>
-        <p>segurança web, ctf e red team. e o outro lado também, o de quem fica de olho no log, no evento e no alerta do siem.</p>
-        <ul class="tags"><li>segurança web</li><li>CTFs</li><li>red team</li><li>Wazuh / SIEM</li><li>redes</li><li>Linux</li></ul>
-      </article>
-      <article class="frente papel">
-        <div class="frente-topo"><span class="frente-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="mono">/02</span></div>
+        <div>
+          <p>segurança web, ctf e red team. e o outro lado também, o de quem fica de olho no log, no evento e no alerta do siem.</p>
+          <ul class="tags"><li>segurança web</li><li>CTFs</li><li>red team</li><li>Wazuh / SIEM</li><li>redes</li><li>Linux</li></ul>
+        </div>
+        <ul class="provas" aria-label="onde ver: segurança">
+          <li><a href="https://tryhackme.com/p/s3te" target="_blank" rel="noopener"><span>perfil no TryHackMe</span><small>s3te ↗</small></a></li>
+          <li><a href="notas/wazuh-siem.html"><span>Wazuh SIEM</span><small>estudo →</small></a></li>
+          <li><a href="notas/anotacoes-seguranca-web.html"><span>Anotações de segurança web</span><small>nota →</small></a></li>
+          <li><a href="casos/vigilant.html"><span>Vigilant</span><small>projeto →</small></a></li>
+        </ul>
+      </li>
+      <li class="frente">
         <h3>Desenvolvimento web</h3>
-        <p>gosto de interface que dá vontade de entrar e mexer em tudo. do html ao back-end em python.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Flask</li><li>Java</li><li>Git / GitHub</li></ul>
-      </article>
-      <article class="frente papel">
-        <div class="frente-topo"><span class="frente-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/><path d="M14 20h6"/></svg></span><span class="mono">/03</span></div>
+        <div>
+          <p>gosto de interface que dá vontade de entrar e mexer em tudo. do html ao back-end em python.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Flask</li><li>Java</li><li>Git / GitHub</li></ul>
+        </div>
+        <ul class="provas" aria-label="onde ver: desenvolvimento web">
+          <li><a href="casos/jane-doe-os.html"><span>Jane Doe / OS</span><small>projeto →</small></a></li>
+          <li><a href="casos/echoes-of-reality.html"><span>Echoes of Reality</span><small>projeto →</small></a></li>
+          <li><a href="notas/discord-rich-presence.html"><span>Discord Rich Presence</span><small>código →</small></a></li>
+          <li><a href="notas/git-e-github.html"><span>Git e GitHub</span><small>nota →</small></a></li>
+        </ul>
+      </li>
+      <li class="frente">
         <h3>Escrita e investigação</h3>
-        <p>escrevo poesia desde 2019. no fundo é a mesma mania de investigar, só que com palavra em vez de log.</p>
-        <ul class="tags"><li>poesia</li><li>escrita</li><li>investigação digital</li><li>Ubuntu</li><li>systemd</li><li>Rust (de leve)</li></ul>
-      </article>
-    </div>
+        <div>
+          <p>escrevo poesia desde 2019. no fundo é a mesma mania de investigar, só que com palavra em vez de log.</p>
+          <ul class="tags"><li>poesia</li><li>escrita</li><li>investigação digital</li><li>Ubuntu</li><li>systemd</li><li>Rust (de leve)</li></ul>
+        </div>
+        <ul class="provas" aria-label="onde ver: escrita e investigação">
+          <li><a href="sobre.html"><span>minha história</span><small>texto →</small></a></li>
+          <li><a href="casos/jane-doe-os.html"><span>Jane Doe / OS, do livro sem rosto</span><small>projeto →</small></a></li>
+          <li><a href="notas/depuracao-graficos-linux.html"><span>Depuração de gráficos no Linux</span><small>investigação →</small></a></li>
+        </ul>
+      </li>
+    </ul>
     <img class="sticker" data-id="olho" src="img/stickers/olho.webp" alt="" style="--x:calc(100% - 150px);--y:40px;--w:140px;--r:8deg" title="me arrasta! (2 cliques: volta pro lugar)" draggable="false">
   </section>
 
-  <!-- 02 · PROJETOS -->
+  <!-- PROJETOS -->
   <section class="secao wrap" aria-labelledby="s-projetos">
     <div class="secao-cab">
-      <span class="secao-num">02</span>
       <h2 class="secao-titulo"><span id="s-projetos">projetos</span></h2>
       <a class="link-seta" href="projects.html">todos os projetos →</a>
       <p class="secao-desc">o que eu construí e ainda tô construindo. cada projeto tem uma página contando como foi.</p>
@@ -154,7 +167,7 @@
         <div class="janela-barra"><span>jane-doe-os.html</span><span class="bt" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
         <a class="thumb" href="casos/jane-doe-os.html" tabindex="-1" aria-hidden="true"><img src="img/projetos/jane-doe-os-thumb.webp" alt="" width="720" height="450" loading="lazy"></a>
         <div class="projeto-corpo">
-          <div class="projeto-kicker mono"><span>01 · investigação · ARG</span><span class="selo">★ favorito</span></div>
+          <div class="projeto-kicker mono"><span>investigação · ARG</span><span class="selo">★ favorito</span></div>
           <h3><a href="casos/jane-doe-os.html">Jane Doe / OS</a></h3>
           <p>um sistema operacional de mentira pra investigar o sumiço da carolina stozzo, do meu livro sem rosto.</p>
           <ul class="tags" aria-label="tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -165,7 +178,7 @@
         <div class="janela-barra"><span>echoes-of-reality.html</span><span class="bt" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
         <a class="thumb" href="casos/echoes-of-reality.html" tabindex="-1" aria-hidden="true"><img src="img/projetos/echoes-of-reality-thumb.webp" alt="" width="720" height="450" loading="lazy"></a>
         <div class="projeto-corpo">
-          <div class="projeto-kicker mono"><span>02 · ficção interativa</span></div>
+          <div class="projeto-kicker mono"><span>ficção interativa</span></div>
           <h3><a href="casos/echoes-of-reality.html">Echoes of Reality</a></h3>
           <p>ficção interativa no navegador. você anda pelos lugares, junta itens e vai abrindo arquivos entre uma realidade e outra.</p>
           <ul class="tags" aria-label="tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -176,7 +189,7 @@
         <div class="janela-barra"><span>vigilant.html</span><span class="bt" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
         <a class="thumb sem-print" href="casos/vigilant.html" tabindex="-1" aria-hidden="true"><img src="img/stickers/olho.webp" alt="" width="360" height="327" loading="lazy"></a>
         <div class="projeto-corpo">
-          <div class="projeto-kicker mono"><span>03 · segurança</span></div>
+          <div class="projeto-kicker mono"><span>segurança</span></div>
           <h3><a href="casos/vigilant.html">Vigilant</a></h3>
           <p>aplicação web voltada pra segurança.</p>
           <ul class="tags" aria-label="tecnologias"><li>Python</li><li>Flask</li></ul>
@@ -187,10 +200,9 @@
     <img class="sticker" data-id="borboleta" src="img/stickers/borboleta.webp" alt="" style="--x:calc(100% - 330px);--y:70px;--w:110px;--r:-14deg" title="me arrasta! (2 cliques: volta pro lugar)" draggable="false">
   </section>
 
-  <!-- 03 · LABORATÓRIO + LINHA DO TEMPO -->
+  <!-- LABORATÓRIO + LINHA DO TEMPO -->
   <section class="secao wrap" aria-labelledby="s-lab">
     <div class="secao-cab">
-      <span class="secao-num">03</span>
       <h2 class="secao-titulo"><span id="s-lab">laboratório</span></h2>
       <a class="link-seta" href="lab.html">ver o laboratório →</a>
       <p class="secao-desc">anotação de estudo, experimento, coisa pela metade. é aqui que eu deixo o rascunho aparecer.</p>
@@ -222,11 +234,10 @@
     <img class="sticker fica-no-celular" data-id="gato" src="img/stickers/gato.webp" alt="" style="--x:calc(100% - 90px);--y:calc(100% - 60px);--w:110px;--r:-10deg" title="me arrasta! (2 cliques: volta pro lugar)" draggable="false">
   </section>
 
-  <!-- 04 · CONTATO -->
+  <!-- CONTATO -->
   <section class="contato-sec vermelho" id="contato" aria-labelledby="s-contato">
     <div class="wrap contato-grid">
       <div>
-        <span class="secao-num">04</span>
         <h2 class="contato-titulo" id="s-contato">bora conversar?</h2>
         <p class="contato-texto papel">quer falar de segurança, de projeto ou de poesia? me chama em qualquer um desses aqui embaixo.</p>
         <div class="janela">
@@ -290,6 +301,6 @@
     </div>
   </div>
 </footer>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
