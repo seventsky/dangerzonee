@@ -65,6 +65,7 @@ body{
   overflow-x:hidden;
 }
 img{max-width:100%;display:block}
+main{overflow-x:clip} /* sticker perto da borda não cria rolagem pro lado */
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 ::selection{background:var(--red);color:#fff}
@@ -302,7 +303,7 @@ p:last-child{margin-bottom:0}
 
 .agora{padding:18px 20px}
 .agora h2{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.agora h2::before{content:"";width:9px;height:9px;background:var(--red);border-radius:50%;animation:pisca 1.2s steps(1) infinite}
+.agora h2::before{content:"";width:9px;height:9px;background:var(--red);border-radius:50%}
 .agora ul{list-style:none}
 .agora li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1.5px dashed var(--papel-2);font-size:.92rem}
 .agora li:first-child{border-top:0;padding-top:0}
@@ -325,8 +326,8 @@ p:last-child{margin-bottom:0}
 
 /* o que eu faço */
 .frentes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.frente{display:flex;flex-direction:column;gap:14px;padding:22px 22px 24px;transition:transform .15s,box-shadow .15s}
-.frente:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--linha)}
+/* o card não é link, então não reage ao hover */
+.frente{display:flex;flex-direction:column;gap:14px;padding:22px 22px 24px}
 .frente-topo{display:flex;justify-content:space-between;align-items:flex-start}
 .frente-icone{width:48px;height:48px;display:grid;place-items:center;background:var(--tinta);color:var(--hot);border:2px solid var(--linha)}
 .frente-icone svg{width:24px;height:24px}
@@ -472,7 +473,7 @@ p:last-child{margin-bottom:0}
 
 .texto{padding:40px 48px 44px}
 .ficha > .janela{box-shadow:none;margin-bottom:20px}
-.ficha > .janela img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%}
+.ficha > .janela img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 20%}
 .pag-corpo{padding-top:64px;position:relative}
 
 /* print grande no estudo de caso */
@@ -565,6 +566,7 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
   .hero-lado{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:28px}
   .frentes{grid-template-columns:minmax(0,1fr)}
   .ficha{position:static}
+  .ficha > .janela{max-width:320px}
   .texto{padding:28px 24px 32px}
   .gato-grande{max-width:320px;margin:8px auto 0}
   .rodape-grid{grid-template-columns:1fr 1fr}
@@ -612,6 +614,6 @@ main:has(> .contato-sec:last-child) + .rodape{margin-top:0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ticker-in{animation:none}
-  .agora h2::before,.tempo li:last-child::before{animation:none}
-  .btn,.frente,.projeto,.thumb img,.paginacao a,.marca img{transition:none}
+  .tempo li:last-child::before{animation:none}
+  .btn,.projeto,.thumb img,.paginacao a,.marca img{transition:none}
 }
